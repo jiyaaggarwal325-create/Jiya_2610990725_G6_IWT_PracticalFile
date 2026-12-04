@@ -1,0 +1,92 @@
+index.html (with errors)
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Website</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <img src="logo.jpg">
+    <h1>Chitkara University</h2>
+  </div>
+ 
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="abuot.html">About</a></li>
+    <li><a href="courses">Courses</a></li>
+    <li><a href="contact.html>Contact</a></li>
+ 
+  <div class="content">
+    <div id="box">
+      <h2>Welcome</h2>
+      <p>This is the college homepage.
+    </div>
+    <div id="box">
+      <h2>Notices</h2>
+      <p>Exams start next month.</p>
+    </div>
+  </div>
+  <div class="footer">Copyright 2026</p>
+</body>
+</html>
+
+styles.css (with errors)
+body { font-family: Arial sans-serif; margin: 0 }
+.header { background: #1b2a49; colour: white; padding: 10px }
+.header img { height: 40px; float: left; margin-right: 10px }
+.menu li { float: left; padding: 10px 20px; list-style: none }
+.menu a { color: #e31e24 text-decoration: none }
+.content { width: 90%; margin: auto }
+#box { float: left; width: 60%; padding: 20px; margin: 10px; background: #eee;
+.footer { background: #333; color: white; padding: 10px }
+
+Corrected code
+index.html (corrected)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Website</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <img src="logo.png" alt="Chitkara University logo">
+    <h1>Chitkara University</h1>
+  </div>
+ 
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+ 
+  <div class="content">
+    <div class="box">
+      <h2>Welcome</h2>
+      <p>This is the college homepage.</p>
+    </div>
+    <div class="box">
+      <h2>Notices</h2>
+      <p>Exams start next month.</p>
+    </div>
+  </div>
+  <div class="footer"><p>Copyright 2026</p></div>
+</body>
+</html>
+
+styles.css (corrected)
+body { font-family: Arial, sans-serif; margin: 0; }
+.header { background: #1b2a49; color: white; padding: 10px; display: flex; align-items: center; gap: 12px; }
+.header img { height: 40px; background: white; padding: 3px; border-radius: 4px; }
+.header h1 { margin: 0; font-size: 24px; }
+.menu { display: flex; margin: 0; padding: 0; list-style: none; background: #f2f2f2; }
+.menu li { padding: 10px 20px; }
+.menu a { color: #e31e24; text-decoration: none; }
+.content { display: flex; gap: 20px; width: 90%; margin: 20px auto; }
+.box { flex: 1; padding: 20px; background: #eee; }
+.footer { background: #333; color: white; padding: 10px; text-align: center; }
+.footer p { margin: 0; }
+
