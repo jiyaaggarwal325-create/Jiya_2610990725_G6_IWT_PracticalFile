@@ -1,0 +1,108 @@
+before/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technova 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <img class="banner" src="images/banner.png" alt="Technova 2026 banner">
+  <h1>Technova 2026 Gallery</h1>
+  <div class="gallery">
+    <figure><img src="images/gallery1.png" alt="Hackathon"><figcaption>Hackathon</figcaption></figure>
+    <figure><img src="images/gallery2.png" alt="Robotics workshop"><figcaption>Robotics Workshop</figcaption></figure>
+    <figure><img src="images/gallery3.png" alt="Cultural night"><figcaption>Cultural Night</figcaption></figure>
+  </div>
+</body>
+</html>
+
+Before: style.css
+before/style.css
+/* Main stylesheet for the event page */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+ 
+/* Banner */
+.banner {
+  width: 100%;
+}
+ 
+/* Gallery layout */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+  justify-content: center;
+}
+ 
+.gallery figure {
+  margin: 0;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+ 
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+ 
+h1, h2 {
+  text-align: center;
+  color: #1b2a49;
+}
+
+After: index.html (optimized)
+after/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technova 2026</title>
+  <!-- Minified CSS -->
+  <link rel="stylesheet" href="style.min.css">
+</head>
+<body>
+  <!-- Banner: WebP with JPEG fallback, width/height stop layout shift -->
+  <picture>
+    <source srcset="images/banner.webp" type="image/webp">
+    <img class="banner" src="images/banner.jpg" width="1200" height="600" alt="Technova 2026 banner">
+  </picture>
+ 
+  <h1>Technova 2026 Gallery</h1>
+  <div class="gallery">
+    <figure>
+      <picture>
+        <source srcset="images/gallery1.webp" type="image/webp">
+        <img src="images/gallery1.jpg" width="600" height="375" loading="lazy" alt="Hackathon">
+      </picture>
+      <figcaption>Hackathon</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="images/gallery2.webp" type="image/webp">
+        <img src="images/gallery2.jpg" width="600" height="375" loading="lazy" alt="Robotics workshop">
+      </picture>
+      <figcaption>Robotics Workshop</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="images/gallery3.webp" type="image/webp">
+        <img src="images/gallery3.jpg" width="600" height="375" loading="lazy" alt="Cultural night">
+      </picture>
+      <figcaption>Cultural Night</figcaption>
+    </figure>
+  </div>
+</body>
+</html>
+
+After: style.min.css
+after/style.min.css
+body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4}.banner{width:100%}.gallery{display:flex;flex-wrap:wrap;gap:15px;padding:20px;justify-content:center}.gallery figure{margin:0;flex:1 1 280px;max-width:420px}.gallery img{width:100%;height:auto;border-radius:8px}h1,h2{text-align:center;color:#1b2a49}
