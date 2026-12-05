@@ -1,0 +1,49 @@
+linkcheck.py
+# linkcheck.py - checks local links, images and #anchors in an HTML file
+import os, sys
+from html.parser import HTMLParser
+ 
+class Collector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.ids = [], set()
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag in ("a", "link") and a.get("href"):
+            self.links.append((tag, a["href"]))
+        if tag in ("img", "script") and a.get("src"):
+            self.links.append((tag, a["src"]))
+ 
+folder = sys.argv[1]
+page = os.path.join(folder, "index.html")
+parser = Collector()
+parser.feed(open(page, encoding="utf-8").read())
+ 
+broken = 0
+for tag, url in parser.links:
+    if url.startswith(("http", "mailto:")):
+        continue                                   # external links are skipped
+    if url.startswith("#"):
+        ok = url[1:] in parser.ids                 # internal anchor
+    else:
+        ok = os.path.exists(os.path.join(folder, url))
+    if not ok:
+        broken += 1
+        print("BROKEN  <" + tag + ">  " + url)
+ 
+print("Checked", len(parser.links), "links - broken links found:", broken)
+
+Changes made in index.html
+Before and after
+BEFORE:
+<a class="nav-link" href="#shedule">Schedule</a>
+<img src="images/gallery-2.jpg" ...>
+<p class="lead">Code. Build. Compete. - 20 to 22 November 2025</p>
+ 
+AFTER:
+<a class="nav-link" href="#schedule">Schedule</a>
+<img src="images/gallery2.jpg" ...>
+<p class="lead">Code. Build. Compete. - 20 to 22 November 2026</p>
++ privacy.html created
